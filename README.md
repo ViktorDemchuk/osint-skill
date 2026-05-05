@@ -1,4 +1,4 @@
-# OSINT Skill
+# version of OSINT Skill, using openrouter API instead of direct perplexity API
 
 [![Early Beta](https://img.shields.io/badge/status-early%20beta-orange)](https://github.com/smixs/osint-skill/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
