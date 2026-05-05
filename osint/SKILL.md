@@ -33,7 +33,9 @@ Default (full research request): Phase 0 → 1 → 1.5 → 2 → 3 → 4 → 5 �
 
 All API keys via environment variables. Never hardcode tokens.
 
-- `PERPLEXITY_API_KEY` — Perplexity Sonar (fast answers + deep research)
+- `OPENROUTER_API_KEY` — OpenRouter access to Perplexity Sonar and Sonar Deep Research
+- `OPENROUTER_MODEL_SEARCH` — optional override for `perplexity.sh search` (default: `perplexity/sonar`; use `perplexity/sonar-pro-search` for deeper search)
+- `OPENROUTER_MODEL_SONAR` / `OPENROUTER_MODEL_DEEP` — optional model overrides
 - `EXA_API_KEY` — Exa AI (semantic search, company/people research, deep research)
 - `TAVILY_API_KEY` — Tavily (agent-optimized search + extract, $0.005/req basic)
 - `APIFY_API_TOKEN` — Apify scraping (LinkedIn, Instagram, Facebook)
@@ -49,7 +51,7 @@ Each validates env vars, exits with descriptive error + URL to get the key.
 
 **Search & Research:**
 - `diagnose.sh` — run FIRST. Capability map of all tools.
-- `perplexity.sh` — `search <query>` | `sonar <query>` (AI answer) | `deep <query>` (deep research)
+- `perplexity.sh` — OpenRouter-backed `search <query>` | `sonar <query>` (AI answer) | `deep <query>` (deep research)
 - `tavily.sh` — `search <query>` (basic $0.005) | `deep <query>` (advanced) | `extract <url>`
 - `exa.sh` — `search <query>` | `company <name>` | `people <name>` | `crawl <url>` | `deep <prompt>`
 - `first-volley.sh "Name" "context"` — parallel search, all engines at once.
@@ -72,7 +74,7 @@ Each validates env vars, exits with descriptive error + URL to get the key.
 Начни ВСЕГДА с этого. Получи быстрый контекст прежде чем копать.
 Запускай ВСЕ параллельно:
 ```bash
-# Perplexity Sonar — AI ответ с цитатами
+# OpenRouter Perplexity Sonar — AI ответ с цитатами
 bash skills/osint/scripts/perplexity.sh sonar "Who is <Name>, <context>"
 # Brave Search — классический поиск
 web_search "<Name> <company> <role>"
@@ -89,7 +91,7 @@ bash skills/osint/scripts/exa.sh people "<Name>"
 Проверяй источники из Level 1 через fetch:
 ```bash
 # Читай найденные URL
-web_fetch "<url_from_perplexity>"
+web_fetch "<url_from_openrouter_perplexity>"
 bash skills/osint/scripts/jina.sh read "<url>"
 bash skills/osint/scripts/parallel.sh extract "<url>"
 ```
@@ -112,7 +114,7 @@ bash skills/osint/scripts/brightdata.sh scrape "<url>"
 Если нужно копать ещё глубже — формируй развёрнутый промпт и отправляй в deep research.
 Запускай ВСЕ параллельно (30-60 сек каждый):
 ```bash
-# Perplexity Deep Research
+# OpenRouter Perplexity Deep Research
 bash skills/osint/scripts/perplexity.sh deep "<detailed research prompt about Name>"
 # Exa Deep Research
 bash skills/osint/scripts/exa.sh deep "<detailed prompt>"
@@ -141,7 +143,7 @@ The main agent is the coordinator — it does NOT scrape itself.
 - **Agent 2: Facebook deep** — BrightData scrape: profile, posts, about, photos, friends (use m.facebook.com for more data). For public Pages: `apify/facebook-pages-scraper` + `apify/facebook-page-contact-information`
 - **Agent 3: Social platforms** — Instagram (Apify + tagged/comments scrapers), DOU, company websites, LinkedIn (BrightData). Contact enrichment: `vdrmota/contact-info-scraper` on found websites
 - **Agent 4: TikTok + Regional** — TikTok profile/videos (`clockworks/tiktok-profile-scraper`), local registries, press, university records, Yandex search, Google Maps (`compass/crawler-google-places` if business owner)
-- **Agent 5: Deep research** — Perplexity deep, Exa deep, Parallel deep (if needed)
+- **Agent 5: Deep research** — OpenRouter Perplexity deep, Exa deep, Parallel deep (if needed)
 
 ### Rules:
 - Always pass ALL known data to each sub-agent (names, URLs, emails, phones, context)
@@ -171,7 +173,7 @@ The main agent is the coordinator — it does NOT scrape itself.
 **Start with Level 1 (quick answers) ALWAYS before heavy scraping.**
 
 1. Parse user input. Extract identifiers: names, handles, URLs, companies, locations.
-2. **Perplexity fast pass:**
+2. **OpenRouter Perplexity fast pass:**
    ```bash
    bash skills/osint/scripts/perplexity.sh search "Who is <Name>, <context>"
    ```
@@ -180,7 +182,7 @@ The main agent is the coordinator — it does NOT scrape itself.
    web_search "<Name> <company>"
    bash skills/osint/scripts/first-volley.sh "Full Name" "context"
    ```
-4. **Review Perplexity citations** — fetch and verify top sources:
+4. **Review OpenRouter Perplexity citations** — fetch and verify top sources:
    ```bash
    web_fetch "<citation_url_1>"
    web_fetch "<citation_url_2>"

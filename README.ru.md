@@ -79,7 +79,7 @@ Skill работает по принципу graceful degradation — чем б�
 
 | Сервис | Env переменная | Что даёт | Стоимость | Где получить |
 |--------|---------------|----------|-----------|-------------|
-| **Perplexity API** | `PERPLEXITY_API_KEY` | Sonar (быстрые AI-ответы), Deep Research | ~$5/мес | [perplexity.ai/settings/api](https://www.perplexity.ai/settings/api) |
+| **OpenRouter** | `OPENROUTER_API_KEY` | Perplexity Sonar (быстрые AI-ответы), Sonar Deep Research | pay-as-you-go | [openrouter.ai/settings/keys](https://openrouter.ai/settings/keys) |
 | **Exa AI** | `EXA_API_KEY` | Семантический поиск, people/company research | ~$5/мес | [dashboard.exa.ai](https://dashboard.exa.ai) |
 | **Tavily** | `TAVILY_API_KEY` | Agent-optimized поиск, $0.005/запрос basic | ~$5/мес | [app.tavily.com](https://app.tavily.com/home) |
 | **Parallel AI** | `PARALLEL_API_KEY` | AI-поиск с reasoning и citations | Free tier | [platform.parallel.ai](https://platform.parallel.ai) |
@@ -96,7 +96,8 @@ Skill работает по принципу graceful degradation — чем б�
 
 **1. Environment variables (рекомендуется):**
 ```bash
-export PERPLEXITY_API_KEY="pplx-..."
+export OPENROUTER_API_KEY="sk-or-..."
+# Optional: export OPENROUTER_MODEL_SEARCH="perplexity/sonar-pro-search"
 export EXA_API_KEY="exa-..."
 export APIFY_API_TOKEN="apify_api_..."
 export JINA_API_KEY="jina_..."
@@ -108,6 +109,7 @@ export BRIGHTDATA_MCP_URL="https://mcp.brightdata.com/..."
 **2. File fallback** (для скриптов, которые это поддерживают):
 ```
 <workspace>/scripts/apify-api-token.txt
+<workspace>/scripts/openrouter-api-key.txt
 <workspace>/scripts/jina-api-key.txt
 <workspace>/scripts/parallel-api-key.txt
 <workspace>/scripts/brightdata-mcp-url.txt
@@ -139,10 +141,10 @@ Phase 6: Dossier Output         → форматированное досье п
 ### Research Escalation (от дешёвого к дорогому)
 
 ```
-Level 1: Quick Answers     → Perplexity Sonar, Brave, Tavily, Exa (~$0.00)
+Level 1: Quick Answers     → OpenRouter Perplexity Sonar, Brave, Tavily, Exa (~$0.00)
 Level 2: Source Verification → Jina read, Parallel extract (~$0.01)
 Level 3: Social Media       → Apify scrapers, Bright Data (~$0.01-0.10)
-Level 4: Deep Research       → Perplexity Deep, Exa Deep, Jina DeepSearch (~$0.05-0.50)
+Level 4: Deep Research       → OpenRouter Perplexity Deep, Exa Deep, Jina DeepSearch (~$0.05-0.50)
 ```
 
 ### Встроенные скрипты
@@ -150,7 +152,7 @@ Level 4: Deep Research       → Perplexity Deep, Exa Deep, Jina DeepSearch (~$0
 | Скрипт | Назначение |
 |--------|-----------|
 | `diagnose.sh` | Самодиагностика всех инструментов и API |
-| `perplexity.sh` | search / sonar / deep research |
+| `perplexity.sh` | OpenRouter-backed Perplexity search / sonar / deep research |
 | `tavily.sh` | search / deep / extract |
 | `exa.sh` | search / company / people / crawl / deep |
 | `first-volley.sh` | Параллельный поиск по всем движкам |
@@ -181,7 +183,7 @@ osint/
     ├── run_actor.js                  # Apify runner engine (Node.js, embedded)
     ├── package.json                  # ESM support for run_actor.js
     ├── apify.sh                      # Apify shortcuts
-    ├── perplexity.sh                 # Perplexity API
+    ├── perplexity.sh                 # OpenRouter Perplexity models
     ├── tavily.sh                     # Tavily API
     ├── exa.sh                        # Exa AI API
     ├── jina.sh                       # Jina AI API
@@ -197,7 +199,7 @@ osint/
 - **Shell injection**: пользовательский ввод интерполируется в JSON без экранирования через `jq`. Не запускайте с недоверенным вводом.
 - **macOS**: `first-volley.sh` использует `tail --pid` (Linux-only). На macOS параллельные поиски работают, но timeout-логика может не срабатывать.
 - **Apify акторы**: ID акторов могут меняться или удаляться. Если актор не найден — используйте `apify.sh store-search` для поиска альтернатив.
-- **Perplexity/Tavily/Exa**: ключи загружаются ТОЛЬКО из env vars (нет file fallback в отличие от Apify/Jina/Parallel).
+- **Tavily/Exa**: ключи загружаются только из env vars. OpenRouter, Apify, Jina, Parallel и Bright Data поддерживают file fallback.
 
 ## Credits
 

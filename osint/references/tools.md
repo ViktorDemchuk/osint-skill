@@ -20,6 +20,12 @@
 - Best for: general web, articles, profile discovery
 - Weakness: rate limited, no geo-targeting
 
+### OpenRouter Perplexity (scripts/perplexity.sh)
+- Uses OpenRouter Chat Completions with `perplexity/sonar` and `perplexity/sonar-deep-research`
+- `OPENROUTER_MODEL_SEARCH=perplexity/sonar-pro-search` enables the more advanced OpenRouter-only Pro Search mode
+- Best for: quick cited answers, current context, deep research synthesis
+- Weakness: not a raw ranked search API; verify citations with web_fetch/Jina before adding facts
+
 ### Jina s.reader (scripts/jina.sh search)
 - Top 10 results as full markdown
 - Best for: broad search with content extraction
@@ -275,6 +281,7 @@ When an Apify actor fails:
 | Contact enrichment | $0.01/URL | |
 | Facebook pages (Apify) | $0.01/page | Personal profiles = Bright Data |
 | Facebook personal (Bright Data) | per-request | Check account balance |
+| OpenRouter Perplexity Sonar | pay-as-you-go | Uses `OPENROUTER_API_KEY`; verify citations |
 | Jina | free tier with key | |
 | Parallel | free tier with key | |
 | Brave | free (2000/month) | |

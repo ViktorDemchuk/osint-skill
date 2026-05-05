@@ -27,10 +27,12 @@ else
   echo "  ❌ JINA_API_KEY"
 fi
 
-if [ -n "${PERPLEXITY_API_KEY:-}" ]; then
-  echo "  ✅ PERPLEXITY_API_KEY (env)"
+if [ -n "${OPENROUTER_API_KEY:-}" ]; then
+  echo "  OK OPENROUTER_API_KEY (env)"
+elif [ -f "$WORKSPACE/scripts/openrouter-api-key.txt" ]; then
+  echo "  OK OPENROUTER_API_KEY (file: scripts/openrouter-api-key.txt)"
 else
-  echo "  ❌ PERPLEXITY_API_KEY"
+  echo "  MISSING OPENROUTER_API_KEY"
 fi
 
 if [ -n "${PARALLEL_API_KEY:-}" ]; then
@@ -138,8 +140,8 @@ echo "📊 Capabilities:"
 ([ -n "${BRIGHTDATA_MCP_URL:-}" ] || [ -f "$WORKSPACE/scripts/brightdata-mcp-url.txt" ]) && echo "  Facebook scraping (Bright Data): ✅" || echo "  Facebook scraping: ❌"
 ([ -n "${BRIGHTDATA_MCP_URL:-}" ] || [ -f "$WORKSPACE/scripts/brightdata-mcp-url.txt" ]) && echo "  CAPTCHA bypass (Bright Data): ✅" || echo "  CAPTCHA bypass: ❌"
 ([ -n "${JINA_API_KEY:-}" ] || [ -f "$WORKSPACE/scripts/jina-api-key.txt" ]) && echo "  Deep search (Jina): ✅" || echo "  Deep search (Jina): ❌"
-[ -n "${PERPLEXITY_API_KEY:-}" ] && echo "  Quick answers (Perplexity Sonar): ✅" || echo "  Quick answers (Perplexity): ❌"
-[ -n "${PERPLEXITY_API_KEY:-}" ] && echo "  Deep research (Perplexity Deep): ✅" || echo "  Deep research (Perplexity): ❌"
+([ -n "${OPENROUTER_API_KEY:-}" ] || [ -f "$WORKSPACE/scripts/openrouter-api-key.txt" ]) && echo "  Quick answers (OpenRouter Perplexity Sonar): OK" || echo "  Quick answers (OpenRouter Perplexity): MISSING"
+([ -n "${OPENROUTER_API_KEY:-}" ] || [ -f "$WORKSPACE/scripts/openrouter-api-key.txt" ]) && echo "  Deep research (OpenRouter Perplexity Deep): OK" || echo "  Deep research (OpenRouter Perplexity): MISSING"
 [ -n "${TAVILY_API_KEY:-}" ] && echo "  Agent search (Tavily): ✅" || echo "  Agent search (Tavily): ❌"
 [ -n "${EXA_API_KEY:-}" ] && echo "  Semantic search (Exa): ✅" || echo "  Semantic search (Exa): ❌"
 [ -n "${EXA_API_KEY:-}" ] && echo "  People/Company search (Exa): ✅" || echo "  People/Company search (Exa): ❌"

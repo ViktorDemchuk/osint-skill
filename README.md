@@ -88,7 +88,7 @@ The skill uses **graceful degradation** — the more API keys you provide, the d
 
 | Service | Env Variable | What It Does | Cost | Get It |
 |---------|-------------|--------------|------|--------|
-| **Perplexity API** | `PERPLEXITY_API_KEY` | Sonar (fast AI answers), Deep Research | ~$5/month | [perplexity.ai/settings/api](https://www.perplexity.ai/settings/api) |
+| **OpenRouter** | `OPENROUTER_API_KEY` | Perplexity Sonar (fast AI answers), Sonar Deep Research | pay-as-you-go | [openrouter.ai/settings/keys](https://openrouter.ai/settings/keys) |
 | **Exa AI** | `EXA_API_KEY` | Semantic search, people/company research | ~$5/month | [dashboard.exa.ai](https://dashboard.exa.ai) |
 | **Tavily** | `TAVILY_API_KEY` | Agent-optimized search, $0.005/request basic | ~$5/month | [app.tavily.com](https://app.tavily.com/home) |
 
@@ -102,7 +102,8 @@ The skill uses **graceful degradation** — the more API keys you provide, the d
 
 **Option 1 — Environment variables (recommended):**
 ```bash
-export PERPLEXITY_API_KEY="pplx-..."
+export OPENROUTER_API_KEY="sk-or-..."
+# Optional: export OPENROUTER_MODEL_SEARCH="perplexity/sonar-pro-search"
 export EXA_API_KEY="exa-..."
 export APIFY_API_TOKEN="apify_api_..."
 export JINA_API_KEY="jina_..."
@@ -114,6 +115,7 @@ export BRIGHTDATA_MCP_URL="https://mcp.brightdata.com/..."
 **Option 2 — File fallback** (supported by some scripts):
 ```
 <workspace>/scripts/apify-api-token.txt
+<workspace>/scripts/openrouter-api-key.txt
 <workspace>/scripts/jina-api-key.txt
 <workspace>/scripts/parallel-api-key.txt
 <workspace>/scripts/brightdata-mcp-url.txt
@@ -137,10 +139,10 @@ Phase 6: Dossier Output          → formatted dossier from template
 ### Research Escalation (cheap → expensive)
 
 ```
-Level 1: Quick Answers      → Perplexity Sonar, Brave, Tavily, Exa    (~$0.00)
+Level 1: Quick Answers      → OpenRouter Perplexity Sonar, Brave, Tavily, Exa (~$0.00)
 Level 2: Source Verification → Jina read, Parallel extract             (~$0.01)
 Level 3: Social Media        → Apify scrapers, Bright Data             (~$0.01-0.10)
-Level 4: Deep Research       → Perplexity Deep, Exa Deep, Jina Deep   (~$0.05-0.50)
+Level 4: Deep Research       → OpenRouter Perplexity Deep, Exa Deep, Jina Deep (~$0.05-0.50)
 ```
 
 ### Embedded Scripts
@@ -148,7 +150,7 @@ Level 4: Deep Research       → Perplexity Deep, Exa Deep, Jina Deep   (~$0.05-
 | Script | Purpose |
 |--------|---------|
 | `diagnose.sh` | Self-diagnostics for all tools and APIs |
-| `perplexity.sh` | search / sonar / deep research |
+| `perplexity.sh` | OpenRouter-backed Perplexity search / sonar / deep research |
 | `tavily.sh` | search / deep / extract |
 | `exa.sh` | search / company / people / crawl / deep |
 | `first-volley.sh` | Parallel search across all engines at once |
@@ -179,7 +181,7 @@ osint/
     ├── run_actor.js                  # Apify runner engine (Node.js, embedded)
     ├── package.json                  # ESM support for run_actor.js
     ├── apify.sh                      # Apify shortcuts
-    ├── perplexity.sh                 # Perplexity API
+    ├── perplexity.sh                 # OpenRouter Perplexity models
     ├── tavily.sh                     # Tavily API
     ├── exa.sh                        # Exa AI API
     ├── jina.sh                       # Jina AI API
@@ -195,7 +197,7 @@ osint/
 - **Shell injection**: user input is interpolated into JSON without `jq` escaping. Do not run with untrusted input.
 - **macOS**: `first-volley.sh` uses `tail --pid` (Linux-only). Parallel searches work on macOS, but timeout logic may not trigger.
 - **Apify actors**: actor IDs can change or get removed without notice. Use `apify.sh store-search` to find alternatives.
-- **Inconsistent key loading**: Perplexity, Tavily, and Exa only load from env vars (no file fallback, unlike Apify/Jina/Parallel).
+- **Inconsistent key loading**: Tavily and Exa only load from env vars. OpenRouter, Apify, Jina, Parallel, and Bright Data support file fallback.
 
 ## Credits
 
